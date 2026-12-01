@@ -41,7 +41,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.phone a'),function(a){i
 on('ID card',function(){location.href='coverage.html'});
 
 if(page==='home'||page==='index'&&document.title.indexOf('My Health Plan')>-1){
-  var ringTxt=Array.prototype.find.call(document.querySelectorAll('.phone div'),function(d){return /^\d\/5$/.test(d.textContent.trim())});
+  var ringTxt=Array.prototype.find.call(document.querySelectorAll('.phone div'),function(d){return d.children.length===0&&/^\d\/5$/.test(d.textContent.trim())});
   var ringLbl=Array.prototype.find.call(document.querySelectorAll('.phone div'),function(d){return /health actions done this year$/.test(d.textContent.trim())&&d.children.length===0});
   var doneBox=Array.prototype.find.call(document.querySelectorAll('.phone div'),function(d){return d.textContent.trim()==='Done'});
   doneBox=doneBox&&doneBox.nextElementSibling;
