@@ -1,92 +1,19 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>My Goal · Health Companion prototype</title><meta name="description" content="Concept prototype for an MBA product case: turning a health insurance app into a health companion. Sample data only.">
-<meta name="robots" content="noindex"><link rel="icon" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;background:#0F2A24;color:#EAF2EF;font-family:Inter,system-ui,sans-serif;min-height:100vh}
-.banner{background:#14211D;color:#B9CEC8;font-size:13px;text-align:center;padding:8px 12px;line-height:1.4}
-.top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:14px 20px;gap:12px}
-.top a{color:#7FD3BC;text-decoration:none;font-weight:600;font-size:14px}.top .t{font-weight:700;font-size:15px;color:#EAF2EF}
-.stage{display:flex;justify-content:center;padding:4px 12px 0}
-.phonewrap{position:relative}
-.phone{width:390px;height:844px;border-radius:36px;overflow:hidden;box-shadow:0 0 0 10px #1E3B34,0 30px 80px rgba(0,0,0,.5);background:#F5F7F6;transform-origin:top left}
-.nav{display:flex;justify-content:center;align-items:center;gap:18px;padding:22px 12px 28px;font-size:14px}
-.nav a{color:#0F2A24;background:#7FD3BC;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px}
-.nav a.off{visibility:hidden}.nav span{color:#B9CEC8}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#E6F3EF;color:#0B7A64}
-.tag.r2{background:#F4DFC4;color:#8A4A08}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14211D;color:#EAF2EF;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
-#toast.on{opacity:1}
-@media (max-width:480px){.phone{border-radius:0;box-shadow:none}.stage{padding:0}.top{padding:10px 14px}}
-
-a{color:#0B7A64}a:hover{color:#075B4A}
-</style></head><body>
-<div class="banner">Concept prototype with sample data · Not affiliated with any insurer · MBA case project by Aditya B N</div>
-<div class="top"><a href="index.html">← All screens</a><div class="t">8. My Goal <span class="tag r2">Release 2 preview</span></div><span></span></div>
-<div class="stage"><div class="phonewrap"><div class="phone">
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F7F6; font-family: Inter, system-ui, sans-serif; color: #14211D; display: flex; flex-direction: column; overflow: hidden">
-  <div style="padding: 20px 20px 0; display: flex; justify-content: space-between; align-items: center">
-    <a href="home.html" style="font-size: 14px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; padding: 8px 0">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Home</a>
-    <span style="font-size: 11px; font-weight: 600; color: #4A5A55; border: 1px dashed #9AA8A3; border-radius: 999px; padding: 4px 10px">Release 2 preview</span>
-  </div>
-  <div style="padding: 4px 20px 12px; display: flex; flex-direction: column; gap: 4px">
-    <div style="font-size: 12px; font-weight: 600; color: #0B7A64; text-transform: uppercase; letter-spacing: 0.06em">My goal · set with Dr. Lee</div>
-    <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25">Bring my blood sugar back to normal range</h1>
-    <div style="font-size: 13px; color: #4A5A55">Because your last A1c test was in the prediabetes range</div>
-  </div>
-  <div style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E1E7E4; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
-    <div style="display: flex; justify-content: space-between; align-items: flex-start">
-      <div style="display: flex; flex-direction: column; gap: 3px">
-        <div style="font-weight: 600; font-size: 16px">Meals this week</div>
-        <div style="font-size: 12px; color: #4A5A55">From MyFitnessPal · <a href="devices.html">change app</a></div>
-      </div>
-      <div style="font-size: 12px; font-weight: 600; color: #075B4A; background: #DDF1EB; border-radius: 999px; padding: 4px 10px">5 of 7 days</div>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
-      <div style="height: 28px; border-radius: 6px; background: #0B7A64"></div>
-      <div style="height: 28px; border-radius: 6px; background: #0B7A64"></div>
-      <div style="height: 28px; border-radius: 6px; background: #E1E7E4"></div>
-      <div style="height: 28px; border-radius: 6px; background: #0B7A64"></div>
-      <div style="height: 28px; border-radius: 6px; background: #0B7A64"></div>
-      <div style="height: 28px; border-radius: 6px; background: #E1E7E4"></div>
-      <div style="height: 28px; border-radius: 6px; background: #0B7A64"></div>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; font-size: 11px; color: #4A5A55; text-align: center">
-      <div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div><div style="font-weight: 600; color: #14211D">S</div>
-    </div>
-    <div style="font-size: 13px; color: #33433E; line-height: 1.45">Your target is just 2 meals logged a day (<a href="#">edit target</a>). Sweet drinks came up 4 times; your dietitian suggests swapping one.</div>
-  </div>
-  <div style="margin: 12px 20px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-    <div style="background: #FFFFFF; border: 1px solid #E1E7E4; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
-      <div style="font-size: 12px; color: #4A5A55">Activity · watch</div>
-      <div style="font-weight: 700; font-size: 20px">4 of 5</div>
-      <div style="font-size: 12px; color: #4A5A55">days with a 20-min walk</div>
-    </div>
-    <div style="background: #FFFFFF; border: 1px solid #E1E7E4; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
-      <div style="font-size: 12px; color: #4A5A55">Weight · scale</div>
-      <div style="font-weight: 700; font-size: 20px">Down 1.2 kg</div>
-      <div style="font-size: 12px; color: #4A5A55">since you set the goal</div>
-    </div>
-  </div>
-  <div style="margin: 12px 20px 0; background: #FFFFFF; border: 1px solid #E1E7E4; border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; gap: 12px">
-    <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
-      <div style="font-weight: 600; font-size: 14px">Next check: A1c blood test</div>
-      <div style="font-size: 12px; color: #4A5A55">Due in February · $0 in-network</div>
-    </div>
-    <a href="#" style="font-size: 13px; font-weight: 600; text-decoration: none; padding: 10px 4px">Book</a>
-  </div>
-  <div style="margin: 12px 20px 0; display: flex; gap: 8px">
-    <a href="#" style="flex: 1; text-align: center; text-decoration: none; background: #0B7A64; color: #FFFFFF; font-weight: 600; font-size: 14px; border-radius: 10px; padding: 12px 0">Message my dietitian</a>
-    <a href="#" style="text-decoration: none; color: #14211D; font-weight: 500; font-size: 14px; border: 1px solid #C9D3CF; border-radius: 10px; padding: 12px 14px">Pause tracking</a>
-  </div>
-  <div style="margin: 12px 20px 0; font-size: 12px; color: #4A5A55; line-height: 1.5">Shown only to members who set a goal. Food data is never used for your price or coverage.</div>
-</div>
-</div></div></div>
-<div class="nav"><a class="" href="why.html">← Previous</a><span>8 of 9</span><a class="" href="alert.html">Next →</a></div>
-<div id="toast">Not part of this prototype</div>
-<script>
-function fit(){var p=document.querySelector('.phone'),w=document.querySelector('.phonewrap');if(!p)return;
-var mob=innerWidth<=480;var s=mob?innerWidth/390:Math.min(1,(innerHeight-190)/844,(innerWidth-40)/390);s=Math.max(s,.5);
-p.style.transform='scale('+s+')';w.style.width=(390*s)+'px';w.style.height=(844*s)+'px';}
-addEventListener('resize',fit);fit();
-document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href')==='#'){e.preventDefault();var t=document.getElementById('toast');t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('on')},1600)}});
-</script><script src="app.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My goal · Health Companion prototype</title><meta name="robots" content="noindex"><link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css"></head><body>
+<div class="banner">Concept prototype with sample data · Not affiliated with any insurer · MBA case by Aditya B N</div>
+<div class="shell"><aside class="story"><span class="day">In a few months · 9 of 10</span><h2>Next: a goal of her own</h2><p>Her A1c is borderline, so Dr. Lee sets a goal. Lab results only her insurer holds show the trend.</p><div class="try">This screen is a preview of the next release.</div>
+<div class="dots"><a href="home.html" title="My Health Plan" class="done"></a><a href="meds.html" title="My Meds" class="done"></a><a href="care.html" title="Get care" class="done"></a><a href="book.html" title="Book a test" class="done"></a><a href="why.html" title="Why this?" class="done"></a><a href="devices.html" title="Connected health" class="done"></a><a href="mind.html" title="Mind and mood" class="done"></a><a href="coverage.html" title="Coverage & ID" class="done"></a><a href="goal.html" title="My goal" class="on"></a><a href="alert.html" title="Watch alert" class=""></a></div><div class="navrow"><a href="coverage.html" class="sec ">← Back</a><a href="alert.html">Next →</a></div><a class="all" href="index.html">All screens · Reset the demo</a></aside>
+<div class="phonewrap"><div class="phone"><div class="scr"><span class="later">Next release</span><div class="hdr"><a href="home.html" class="back">← Home</a><h1 style="font-size:24px">My goal: lower blood sugar</h1><div class="sub" style="margin-top:4px">Set with Dr. Lee in March</div></div>
+<div class="body">
+<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="t2" style="margin:0">A1c, from your lab results</div><div style="font-size:28px;font-weight:700">6.0% <span style="font-size:14px;color:#0B7A64">↓ 0.3 since March</span></div></div></div><svg width="100%" viewBox="0 0 330 175" style="display:block;margin-top:6px"><rect x="20" y="33" width="300" height="91" fill="#FCE8CF" rx="6"/><text x="314" y="47" text-anchor="end" font-size="10" fill="#8A4A08" font-family="Inter">prediabetes range</text>
+<line x1="20" x2="320" y1="124" y2="124" stroke="#0B7A64" stroke-dasharray="4 4"/><text x="314" y="138" text-anchor="end" font-size="10" fill="#0B7A64" font-family="Inter">goal: under 5.7</text>
+<polyline points="50,46 150,59 250,85" fill="none" stroke="#0F2A24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="50" cy="46" r="5" fill="#0F2A24"/><text x="50" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#14211D" font-family="Inter">6.3</text><text x="50" y="170" text-anchor="middle" font-size="10" fill="#6B7A75" font-family="Inter">Mar</text><circle cx="150" cy="59" r="5" fill="#0F2A24"/><text x="150" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#14211D" font-family="Inter">6.2</text><text x="150" y="170" text-anchor="middle" font-size="10" fill="#6B7A75" font-family="Inter">Jun</text><circle cx="250" cy="85" r="5" fill="#0F2A24"/><text x="250" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#14211D" font-family="Inter">6.0</text><text x="250" y="170" text-anchor="middle" font-size="10" fill="#6B7A75" font-family="Inter">Sep</text>
+<circle cx="300" cy="111" r="5" fill="none" stroke="#0B7A64" stroke-width="2" stroke-dasharray="2 2"/><text x="300" y="170" text-anchor="middle" font-size="10" fill="#0B7A64" font-family="Inter">Feb</text></svg></div>
+<div class="card"><div class="t1" style="margin-bottom:8px">This week</div><div class="row" style="gap:4px"><div style="flex:1;text-align:center"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="#EEF2F0" stroke-width="7"/><circle cx="32" cy="32" r="24" fill="none" stroke="#0B7A64" stroke-width="7" stroke-linecap="round" stroke-dasharray="107.7 150.8" transform="rotate(-90 32 32)"/><text x="32" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#14211D" font-family="Inter">5/7</text></svg><div class="t1" style="font-size:13px">Meals logged</div><div class="t2" style="font-size:11px;margin:0">from your food app</div></div><div style="flex:1;text-align:center"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="#EEF2F0" stroke-width="7"/><circle cx="32" cy="32" r="24" fill="none" stroke="#2F64B0" stroke-width="7" stroke-linecap="round" stroke-dasharray="120.6 150.8" transform="rotate(-90 32 32)"/><text x="32" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#14211D" font-family="Inter">4/5</text></svg><div class="t1" style="font-size:13px">Walks</div><div class="t2" style="font-size:11px;margin:0">20 min, from watch</div></div><div style="flex:1;text-align:center"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="#EEF2F0" stroke-width="7"/><circle cx="32" cy="32" r="24" fill="none" stroke="#B0600E" stroke-width="7" stroke-linecap="round" stroke-dasharray="75.4 150.8" transform="rotate(-90 32 32)"/><text x="32" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#14211D" font-family="Inter">2/4</text></svg><div class="t1" style="font-size:13px">Sweet drinks</div><div class="t2" style="font-size:11px;margin:0">goal: 2 or fewer</div></div></div></div>
+<div class="card row" style="background:#F1FAF7"><div class="ic "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 4h-2"/></svg></div><div class="grow"><div class="t1">Swap of the week</div><div class="t2">Sparkling water for one soda a day. Suggested by your dietitian.</div></div></div>
+<div class="card row"><div class="ic "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></div><div class="grow"><div class="t1">Next A1c test</div><div class="t2">Due February · $0</div></div><a href="book.html" class="link">Book</a></div>
+<div class="note">Only for members who set a goal. Food data never affects your price.</div>
+</div></div></div></div></div>
+<div id="toast"></div>
+<script>function fit(){var p=document.querySelector('.phone'),w=document.querySelector('.phonewrap');var mob=innerWidth<=480;var s=mob?innerWidth/390:Math.min(1,(innerHeight-70)/844);s=Math.max(s,.6);p.style.transform='scale('+s+')';w.style.width=(390*s)+'px';w.style.height=(844*s)+'px'}addEventListener('resize',fit);fit();</script>
+<script src="app.js"></script></body></html>

@@ -1,80 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>“Why this?” · Health Companion prototype</title><meta name="description" content="Concept prototype for an MBA product case: turning a health insurance app into a health companion. Sample data only.">
-<meta name="robots" content="noindex"><link rel="icon" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;background:#0F2A24;color:#EAF2EF;font-family:Inter,system-ui,sans-serif;min-height:100vh}
-.banner{background:#14211D;color:#B9CEC8;font-size:13px;text-align:center;padding:8px 12px;line-height:1.4}
-.top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:14px 20px;gap:12px}
-.top a{color:#7FD3BC;text-decoration:none;font-weight:600;font-size:14px}.top .t{font-weight:700;font-size:15px;color:#EAF2EF}
-.stage{display:flex;justify-content:center;padding:4px 12px 0}
-.phonewrap{position:relative}
-.phone{width:390px;height:844px;border-radius:36px;overflow:hidden;box-shadow:0 0 0 10px #1E3B34,0 30px 80px rgba(0,0,0,.5);background:#F5F7F6;transform-origin:top left}
-.nav{display:flex;justify-content:center;align-items:center;gap:18px;padding:22px 12px 28px;font-size:14px}
-.nav a{color:#0F2A24;background:#7FD3BC;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px}
-.nav a.off{visibility:hidden}.nav span{color:#B9CEC8}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#E6F3EF;color:#0B7A64}
-.tag.r2{background:#F4DFC4;color:#8A4A08}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14211D;color:#EAF2EF;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
-#toast.on{opacity:1}
-@media (max-width:480px){.phone{border-radius:0;box-shadow:none}.stage{padding:0}.top{padding:10px 14px}}
-
-a{color:#0B7A64}a:hover{color:#075B4A}
-</style></head><body>
-<div class="banner">Concept prototype with sample data · Not affiliated with any insurer · MBA case project by Aditya B N</div>
-<div class="top"><a href="index.html">← All screens</a><div class="t">7. “Why this?” <span class="tag">MVP</span></div><span></span></div>
-<div class="stage"><div class="phonewrap"><div class="phone">
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F7F6; font-family: Inter, system-ui, sans-serif; color: #14211D; display: flex; flex-direction: column; overflow: hidden">
-  <div style="padding: 20px 20px 0">
-    <a href="home.html" style="font-size: 14px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; padding: 8px 0">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>My Health Plan</a>
-  </div>
-  <div style="padding: 4px 20px 14px; display: flex; flex-direction: column; gap: 6px">
-    <div style="font-size: 12px; font-weight: 600; color: #0B7A64; text-transform: uppercase; letter-spacing: 0.06em">Why this? · 1 min read</div>
-    <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25">Why colorectal screening from age 45?</h1>
-  </div>
-  <div style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E1E7E4; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
-    <div style="display: flex; gap: 12px">
-      <div style="width: 6px; border-radius: 3px; background: #0B7A64; flex: none"></div>
-      <div style="display: flex; flex-direction: column; gap: 4px">
-        <div style="font-weight: 600; font-size: 15px">Why it matters</div>
-        <div style="font-size: 14px; color: #33433E; line-height: 1.5">Screening can find growths before they turn into cancer, and catch cancer early, when it is easier to treat.</div>
-      </div>
-    </div>
-    <div style="display: flex; gap: 12px">
-      <div style="width: 6px; border-radius: 3px; background: #0B7A64; flex: none"></div>
-      <div style="display: flex; flex-direction: column; gap: 4px">
-        <div style="font-weight: 600; font-size: 15px">Why you</div>
-        <div style="font-size: 14px; color: #33433E; line-height: 1.5">You are 68, and we have no record of a screening. National guidelines recommend it for adults 45 to 75.</div>
-      </div>
-    </div>
-    <div style="display: flex; gap: 12px">
-      <div style="width: 6px; border-radius: 3px; background: #0B7A64; flex: none"></div>
-      <div style="display: flex; flex-direction: column; gap: 4px">
-        <div style="font-weight: 600; font-size: 15px">Your options</div>
-        <div style="font-size: 14px; color: #33433E; line-height: 1.5">A home stool test once a year, or a colonoscopy every 10 years. Your doctor can help you choose.</div>
-      </div>
-    </div>
-    <div style="display: flex; gap: 12px">
-      <div style="width: 6px; border-radius: 3px; background: #0B7A64; flex: none"></div>
-      <div style="display: flex; flex-direction: column; gap: 4px">
-        <div style="font-weight: 600; font-size: 15px">What it costs</div>
-        <div style="font-size: 14px; color: #33433E; line-height: 1.5">$0 in-network as preventive care. If a test finds something, follow-up care may cost.</div>
-      </div>
-    </div>
-  </div>
-  <div style="margin: 12px 20px 0; font-size: 12px; color: #4A5A55; line-height: 1.5">Source: US Preventive Services Task Force. Reviewed by our clinical team, Nov 2026.</div>
-  <div style="margin: 14px 20px 0; display: flex; flex-direction: column; gap: 8px">
-    <a href="#" style="text-align: center; text-decoration: none; background: #0B7A64; color: #FFFFFF; font-weight: 600; font-size: 15px; border-radius: 12px; padding: 14px 0">Send me a home kit</a>
-    <a href="#" style="text-align: center; text-decoration: none; color: #14211D; font-weight: 500; font-size: 15px; border: 1px solid #C9D3CF; border-radius: 12px; padding: 13px 0">Ask a nurse a question</a>
-  </div>
-  <div style="margin: 14px 20px 0; font-size: 12px; color: #4A5A55; line-height: 1.5">Already screened somewhere else? <a href="#">Tell us</a> and we'll update your plan.</div>
-</div>
-</div></div></div>
-<div class="nav"><a class="" href="mind.html">← Previous</a><span>7 of 9</span><a class="" href="goal.html">Next →</a></div>
-<div id="toast">Not part of this prototype</div>
-<script>
-function fit(){var p=document.querySelector('.phone'),w=document.querySelector('.phonewrap');if(!p)return;
-var mob=innerWidth<=480;var s=mob?innerWidth/390:Math.min(1,(innerHeight-190)/844,(innerWidth-40)/390);s=Math.max(s,.5);
-p.style.transform='scale('+s+')';w.style.width=(390*s)+'px';w.style.height=(844*s)+'px';}
-addEventListener('resize',fit);fit();
-document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href')==='#'){e.preventDefault();var t=document.getElementById('toast');t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('on')},1600)}});
-</script><script src="app.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Why this? · Health Companion prototype</title><meta name="robots" content="noindex"><link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css"></head><body>
+<div class="banner">Concept prototype with sample data · Not affiliated with any insurer · MBA case by Aditya B N</div>
+<div class="shell"><aside class="story"><span class="day">Thursday · 5 of 10</span><h2>A minute to decide</h2><p>The colon screening card puzzled her. “Why this?” explains it in plain words.</p><div class="try">Tap <b>Send me a kit</b>.</div>
+<div class="dots"><a href="home.html" title="My Health Plan" class="done"></a><a href="meds.html" title="My Meds" class="done"></a><a href="care.html" title="Get care" class="done"></a><a href="book.html" title="Book a test" class="done"></a><a href="why.html" title="Why this?" class="on"></a><a href="devices.html" title="Connected health" class=""></a><a href="mind.html" title="Mind and mood" class=""></a><a href="coverage.html" title="Coverage & ID" class=""></a><a href="goal.html" title="My goal" class=""></a><a href="alert.html" title="Watch alert" class=""></a></div><div class="navrow"><a href="book.html" class="sec ">← Back</a><a href="devices.html">Next →</a></div><a class="all" href="index.html">All screens · Reset the demo</a></aside>
+<div class="phonewrap"><div class="phone"><div class="scr"><div class="hdr"><a href="home.html" class="back">← My Health Plan</a><h1 style="font-size:24px">Why colon cancer screening?</h1><div class="sub" style="margin-top:4px">A one-minute read</div></div>
+<div class="body">
+<div class="card list"><div class="li" style="align-items:flex-start"><div class="ic "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></div><div class="grow"><div class="t1">Why it matters</div><div class="t2">It finds growths before they turn into cancer.</div></div></div><div class="li" style="align-items:flex-start"><div class="ic blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><div class="grow"><div class="t1">Why you</div><div class="t2">You're 68, with no screening on record. Guidelines say 45 to 75.</div></div></div><div class="li" style="align-items:flex-start"><div class="ic amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg></div><div class="grow"><div class="t1">Your options</div><div class="t2">A home kit every year, or a colonoscopy every 10 years.</div></div></div><div class="li" style="align-items:flex-start"><div class="ic "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg></div><div class="grow"><div class="t1">What it costs</div><div class="t2">$0 in-network. Follow-up care may cost.</div></div></div></div>
+<div class="note" style="margin-top:0">Source: US Preventive Services Task Force. Checked by our clinical team, Nov 2026.</div>
+<div style="margin:14px 16px 0" data-slot><a href="#" class="btn" data-act="kit">Send me a kit</a><a href="#" class="btn ghost" style="margin-top:8px;width:100%" data-act="nurse2">Ask a nurse</a></div>
+<div class="note" style="text-align:center">Already screened? <a href="#" class="link" data-act="hadcrc">Tell us</a></div>
+</div></div></div></div></div>
+<div id="toast"></div>
+<script>function fit(){var p=document.querySelector('.phone'),w=document.querySelector('.phonewrap');var mob=innerWidth<=480;var s=mob?innerWidth/390:Math.min(1,(innerHeight-70)/844);s=Math.max(s,.6);p.style.transform='scale('+s+')';w.style.width=(390*s)+'px';w.style.height=(844*s)+'px'}addEventListener('resize',fit);fit();</script>
+<script src="app.js"></script></body></html>
