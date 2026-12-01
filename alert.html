@@ -76,4 +76,4 @@ var mob=innerWidth<=480;var s=mob?innerWidth/390:Math.min(1,(innerHeight-190)/84
 p.style.transform='scale('+s+')';w.style.width=(390*s)+'px';w.style.height=(844*s)+'px';}
 addEventListener('resize',fit);fit();
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href')==='#'){e.preventDefault();var t=document.getElementById('toast');t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('on')},1600)}});
-</script></body></html>
+</script><script src="app.js"></script></body></html>
