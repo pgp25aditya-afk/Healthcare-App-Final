@@ -117,6 +117,9 @@ if(page==='mind'){
 }
 /* COVERAGE */
 if(page==='coverage'){
+  act('kyc',function(){sheet({title:'Your identity',text:'Checked once, so nobody else can open your health plan.',html:'<div class="t2" style="line-height:1.8">✓ Verified with ID.me, a government-grade check (NIST 800-63-4)<br>✓ Signs in with Face ID or a passkey<br>✓ Asked again only for risky changes, like a new phone number<br>✓ Your daughter gets her own login, never yours</div>'})});
+  act('rails',function(){sheet({title:'How your records reach us',text:'Your consent first. Then public rails do the work:',html:'<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px">'+
+   [['#0B7A64','Identity','Login.gov · ID.me · CLEAR'],['#2F64B0','Records','National exchange (TEFCA) and CMS-aligned networks'],['#5B47B5','Your copy','Take your data to any app you choose'],['#B0600E','Prescriptions','E-prescribing network: sent, seen, approved']].map(function(r){return '<div style="border-left:6px solid '+r[0]+';background:#F4F6F5;border-radius:10px;padding:8px 12px"><div style="font-weight:700;font-size:14px;color:'+r[0]+'">'+r[1]+'</div><div class="t2" style="margin:0">'+r[2]+'</div></div>'}).join('')+'</div>',cta:'Download my records',onPick:function(){toast('Your records are being prepared (demo)')}})});
   act('wallet',function(){toast('Added to your phone wallet (demo)')});
   act('share',function(){toast('Secure link to your card created (demo)')});
   act('covered',function(){sheet({title:'Is it covered?',opts:['Colonoscopy','Flu shot','Therapy visit','MRI'],onPick:function(o){sheet({title:o,text:{'Colonoscopy':'Screening: $0 in-network. If a growth is removed, a share may apply.','Flu shot':'$0 at in-network pharmacies and doctors.','Therapy visit':'$25 copay in-network. Private from caregivers.','MRI':'Covered after approval. About $150 at an imaging centre.'}[o]})}})});
