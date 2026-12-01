@@ -83,3 +83,12 @@ a{color:#0B7A64}
 @media (max-width:480px){.phone{border-radius:0;box-shadow:none}}
 
 .who{display:flex;gap:10px;align-items:center;margin-bottom:14px}.who img{border-radius:50%;border:2px solid #7FD3BC}.who b{display:block;color:#fff;font-size:15px}.who span{color:#8FB0A7;font-size:12px}
+.cost{background:#fff;border-radius:16px;margin:0 16px 10px;padding:12px 14px;border:1.5px solid #E1E7E4}
+.cost .st{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+.cost .st.ok{background:#DDF1EB;color:#075B4A}.cost .st.pay{background:#E3EEFB;color:#2F64B0}.cost .st.ap{background:#FCE8CF;color:#8A4A08}.cost .st.no{background:#FBE7EA;color:#B3364C}
+.cost .split{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:10px 0 6px;background:#E1E7E4}
+.cost .split i{display:block;height:10px}.cost .split .p{background:#0B7A64}.cost .split .y{background:#E3A04B}
+.cost .lg{display:flex;justify-content:space-between;font-size:13px}.cost .lg b{font-size:15px}
+.cost .warn{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#8A4A08;background:#FFF6EA;border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.4}
+.cost .yr{font-size:12px;color:#5B6B66;margin-top:6px}
+.hc-sheet .yr{font-size:12px;color:#5B6B66;margin-top:6px}

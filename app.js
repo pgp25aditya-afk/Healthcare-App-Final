@@ -27,6 +27,10 @@ function sheet(o){ // o:{title,text,opts,cta,onPick,html,multi}
   phone.appendChild(bg);return sh;
 }
 function ok(t){var d=document.createElement('div');d.className='hc-ok';d.innerHTML='<span>✓</span><span></span>';d.lastChild.textContent=t;return d}
+function costHTML(status,cls,plan,you,warn,extra){var t=plan+you,pw=t?Math.round(100*plan/t):100;
+  return '<div class="cost" style="margin:0 0 10px"><div class="row" style="justify-content:space-between"><span class="t1" style="font-size:14px">What you’ll pay</span><span class="st '+cls+'">'+status+'</span></div>'+
+  (t?'<div class="split"><i class="p" style="width:'+pw+'%"></i><i class="y" style="width:'+(100-pw)+'%"></i></div><div class="lg"><span>Plan pays <b>$'+plan.toLocaleString()+'</b></span><span>You pay <b style="color:'+(you?'#8A4A08':'#075B4A')+'">$'+you.toLocaleString()+'</b></span></div>':'')+
+  (warn?'<div class="warn"><span>⚠</span><span>'+warn+'</span></div>':'')+(extra||'')+'</div>'}
 var A={};
 function act(name,fn){A[name]=fn}
 document.addEventListener('click',function(e){
@@ -81,7 +85,11 @@ if(page==='book'){
   $$('[data-time]').forEach(function(d){d.onclick=function(){$$('[data-time]').forEach(function(x){x.classList.remove('on')});d.classList.add('on');time=d.getAttribute('data-time');upd()}});
   btn.onclick=function(e){e.preventDefault();var when=day+' Dec, '+time;S.lab={where:where,when:when};save();
     sheet({title:'You’re booked ✓',text:when+' · '+where+' · $0. We’ll remind you to fast the night before.',opts:['See it in Get care','Back to my plan'],onPick:function(o){location.href=o==='See it in Get care'?'care.html':'home.html'}})};
-  act('labs',function(){sheet({title:'Other labs near you',text:'All $0 for this test.',opts:['Oak St · 0.8 mi','Pine Ave · 1.4 mi','Mercy Clinic · 2.0 mi'],onPick:function(o){where='Lab near you · '+o.split(' · ')[0];toast('Lab: '+o.split(' · ')[0])}})});
+  act('labs',function(){sheet({title:'Other labs near you',text:'Out-of-network labs cost more.',opts:['Oak St · 0.8 mi · $0','Pine Ave · 1.4 mi · $0','QuickDraw Lab · 0.5 mi · about $180, out of network'],onPick:function(o){
+    var name=o.split(' · ')[0];
+    if(/out of network/.test(o)){sheet({title:'This lab is out of network',html:costHTML('Out of network','no',0,180,'The same test is $0 at Oak St, 0.8 mi away.'),opts:['Keep Oak St ($0)','Use QuickDraw anyway'],onPick:function(p){if(/QuickDraw/.test(p)){where='QuickDraw Lab · out of network';setCost(0,180,'Out of network','no')}toast(/QuickDraw/.test(p)?'Lab changed. You’ll pay about $180':'Kept Oak St, $0')}});return}
+    where='Lab near you · '+name;setCost(48,0,'Covered · $0','ok');toast('Lab: '+name)}})});
+  function setCost(plan,you,st,cls){var c=$('[data-cost]');if(!c)return;var d=document.createElement('div');d.innerHTML=costHTML(st,cls,plan,you,you?'Out-of-network price. The same test is $0 in network.':'');var n=d.firstChild;n.style.margin='0 16px 10px';n.setAttribute('data-cost','');c.replaceWith(n)}
   act('cal',function(){toast('Added to your calendar (demo)')});
   act('ride',function(){sheet({title:'Need a ride?',text:'Your plan includes rides to covered care.',opts:['Book a free ride','Call me to help'],onPick:function(){toast('We’ll text to confirm (demo)')}})});
 }
@@ -122,7 +130,13 @@ if(page==='coverage'){
    [['#0B7A64','Identity','Login.gov · ID.me · CLEAR'],['#2F64B0','Records','National exchange (TEFCA) and CMS-aligned networks'],['#5B47B5','Your copy','Take your data to any app you choose'],['#B0600E','Prescriptions','E-prescribing network: sent, seen, approved']].map(function(r){return '<div style="border-left:6px solid '+r[0]+';background:#F4F6F5;border-radius:10px;padding:8px 12px"><div style="font-weight:700;font-size:14px;color:'+r[0]+'">'+r[1]+'</div><div class="t2" style="margin:0">'+r[2]+'</div></div>'}).join('')+'</div>',cta:'Download my records',onPick:function(){toast('Your records are being prepared (demo)')}})});
   act('wallet',function(){toast('Added to your phone wallet (demo)')});
   act('share',function(){toast('Secure link to your card created (demo)')});
-  act('covered',function(){sheet({title:'Is it covered?',opts:['Colonoscopy','Flu shot','Therapy visit','MRI'],onPick:function(o){sheet({title:o,text:{'Colonoscopy':'Screening: $0 in-network. If a growth is removed, a share may apply.','Flu shot':'$0 at in-network pharmacies and doctors.','Therapy visit':'$25 copay in-network. Private from caregivers.','MRI':'Covered after approval. About $150 at an imaging centre.'}[o]})}})});
+  act('covered',function(){sheet({title:'Is it covered?',text:'Pick one to see what you’d pay.',opts:['Colonoscopy (screening)','Knee MRI','Therapy visit','Teeth whitening'],onPick:function(o){
+    var C={'Colonoscopy (screening)':['Covered · $0','ok',1200,0,'If a growth is removed, it’s billed as a procedure: you may pay about $150.','',''],
+      'Knee MRI':['Needs approval first','ap',450,150,'Dr. Lee asks the plan first (usually 2–3 days). Without approval you could pay the full $600.','At an in-network imaging centre. A hospital MRI would cost you about $350.','Ask Dr. Lee to request it'],
+      'Therapy visit':['Covered · you pay $25','pay',95,25,'','Private: hidden from caregivers.',''],
+      'Teeth whitening':['Not covered','no',0,0,'Cosmetic, so your plan doesn’t pay. Typical cash price: about $400.','','']}[o];
+    var extra=C[5]?'<div class="yr">'+C[5]+'</div>':'';
+    sheet({title:o,html:costHTML(C[0],C[1],C[2],C[3],C[4],extra)+'<div class="yr" style="margin-bottom:6px">You’ve paid $640 of your $3,900 yearly limit.</div>',cta:C[6]||null,onPick:function(){toast('Request sent to Dr. Lee. We’ll text you when it’s approved')}})}})});
   act('gym',function(){sheet({title:'Your gym benefit',text:'Free at in-network gyms. Show your member ID at the desk.'})});
 }
 /* ALERT */
