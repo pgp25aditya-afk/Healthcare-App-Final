@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home · Health Companion prototype</title><meta name="description" content="Concept prototype for an MBA product case: turning a health insurance app into a health companion. Sample data only.">
+<meta name="robots" content="noindex"><link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;background:#0F2A24;color:#EAF2EF;font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.banner{background:#14211D;color:#B9CEC8;font-size:13px;text-align:center;padding:8px 12px;line-height:1.4}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:14px 20px;gap:12px}
+.top a{color:#7FD3BC;text-decoration:none;font-weight:600;font-size:14px}.top .t{font-weight:700;font-size:15px;color:#EAF2EF}
+.stage{display:flex;justify-content:center;padding:4px 12px 0}
+.phonewrap{position:relative}
+.phone{width:390px;height:844px;border-radius:36px;overflow:hidden;box-shadow:0 0 0 10px #1E3B34,0 30px 80px rgba(0,0,0,.5);background:#F5F7F6;transform-origin:top left}
+.nav{display:flex;justify-content:center;align-items:center;gap:18px;padding:22px 12px 28px;font-size:14px}
+.nav a{color:#0F2A24;background:#7FD3BC;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px}
+.nav a.off{visibility:hidden}.nav span{color:#B9CEC8}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#E6F3EF;color:#0B7A64}
+.tag.r2{background:#F4DFC4;color:#8A4A08}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14211D;color:#EAF2EF;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+@media (max-width:480px){.phone{border-radius:0;box-shadow:none}.stage{padding:0}.top{padding:10px 14px}}
+.hero{max-width:1100px;margin:0 auto;padding:40px 20px 24px}
+.eb{color:#7FD3BC;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(34px,6vw,60px);line-height:1.05;margin:10px 0 14px}
+.lead{font-size:18px;line-height:1.5;color:#B9CEC8;max-width:760px;margin:0 0 22px}
+.go{display:inline-block;background:#7FD3BC;color:#0F2A24;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px}
+.grid{max-width:1100px;margin:0 auto;padding:12px 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:#14211D;border-radius:20px;overflow:hidden;text-decoration:none;color:#EAF2EF;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card img{width:100%;aspect-ratio:390/560;object-fit:cover;object-position:top;background:#F5F7F6;display:block}
+.ci{display:flex;gap:12px;padding:14px 16px 18px}
+.n{width:30px;height:30px;border-radius:15px;background:#0B7A64;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+.ct{font-weight:700;font-size:16px;margin-bottom:4px}.cd{font-size:14px;color:#B9CEC8;line-height:1.4;margin-bottom:8px}
+.foot{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:#8FB0A7;font-size:13px;line-height:1.5}
+</style></head><body>
+<div class="banner">Concept prototype with sample data · Not affiliated with any insurer · MBA case project by Aditya B N</div>
+<div class="hero"><div class="eb">Health Companion · concept prototype</div>
+<h1>From claims app to health companion</h1>
+<p class="lead">A clickable concept for a US health insurer’s app: one personal health plan showing what each member is due for, what it costs and one tap to act, plus booking care inside the app, medicines, linked devices and mental health support. Built for Maria, 68, who just wants to not run out of her medicines.</p>
+<a class="go" href="home.html">Start the tour →</a></div>
+<div class="grid"><a class="card" href="home.html"><img src="img/home.jpg" alt="My Health Plan screen" loading="lazy"><div class="ci"><div class="n">1</div><div><div class="ct">My Health Plan</div><div class="cd">What you're due for, what it costs, and one tap to act</div><span class="tag">MVP</span></div></div></a><a class="card" href="care.html"><img src="img/care.jpg" alt="Get care screen" loading="lazy"><div class="ci"><div class="n">2</div><div><div class="ct">Get care</div><div class="cd">Care now, booking and your own doctor in one place</div><span class="tag">MVP</span></div></div></a><a class="card" href="book.html"><img src="img/book.jpg" alt="Book a test screen" loading="lazy"><div class="ci"><div class="n">3</div><div><div class="ct">Book a test</div><div class="cd">Booked inside the app with a partner, $0, nothing to type</div><span class="tag">MVP</span></div></div></a><a class="card" href="meds.html"><img src="img/meds.jpg" alt="My Meds screen" loading="lazy"><div class="ci"><div class="n">4</div><div><div class="ct">My Meds</div><div class="cd">Refill and renewal tracker, price before pickup</div><span class="tag">MVP</span></div></div></a><a class="card" href="devices.html"><img src="img/devices.jpg" alt="Connected devices screen" loading="lazy"><div class="ci"><div class="n">5</div><div><div class="ct">Connected devices</div><div class="cd">Optional: link the watch or app you already use</div><span class="tag">MVP</span></div></div></a><a class="card" href="mind.html"><img src="img/mind.jpg" alt="Mind and mood screen" loading="lazy"><div class="ci"><div class="n">6</div><div><div class="ct">Mind and mood</div><div class="cd">Private check-in and in-network therapists</div><span class="tag">Version 1.5</span></div></div></a><a class="card" href="why.html"><img src="img/why.jpg" alt="“Why this?” screen" loading="lazy"><div class="ci"><div class="n">7</div><div><div class="ct">“Why this?”</div><div class="cd">Why it matters, why you, and what it costs</div><span class="tag">MVP</span></div></div></a><a class="card" href="goal.html"><img src="img/goal.jpg" alt="My Goal screen" loading="lazy"><div class="ci"><div class="n">8</div><div><div class="ct">My Goal</div><div class="cd">Meals pulled in from apps you already use</div><span class="tag r2">Release 2 preview</span></div></div></a><a class="card" href="alert.html"><img src="img/alert.jpg" alt="Watch alert to care screen" loading="lazy"><div class="ci"><div class="n">9</div><div><div class="ct">Watch alert to care</div><div class="cd">A watch warning becomes a confirmed next step</div><span class="tag r2">Release 2 preview</span></div></div></a></div>
+<div class="foot">Screens 1–7 are the MVP (screen 6 arrives in version 1.5). Screens 8–9 preview release 2. All names, prices and medical details are invented sample data; this is not a real product and is not affiliated with any insurer. Built for an SPJIMR product management case by Aditya B N, with AI assistance (Claude).</div>
+</body></html>

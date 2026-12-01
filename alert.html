@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watch alert to care · Health Companion prototype</title><meta name="description" content="Concept prototype for an MBA product case: turning a health insurance app into a health companion. Sample data only.">
+<meta name="robots" content="noindex"><link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;background:#0F2A24;color:#EAF2EF;font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.banner{background:#14211D;color:#B9CEC8;font-size:13px;text-align:center;padding:8px 12px;line-height:1.4}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:14px 20px;gap:12px}
+.top a{color:#7FD3BC;text-decoration:none;font-weight:600;font-size:14px}.top .t{font-weight:700;font-size:15px;color:#EAF2EF}
+.stage{display:flex;justify-content:center;padding:4px 12px 0}
+.phonewrap{position:relative}
+.phone{width:390px;height:844px;border-radius:36px;overflow:hidden;box-shadow:0 0 0 10px #1E3B34,0 30px 80px rgba(0,0,0,.5);background:#F5F7F6;transform-origin:top left}
+.nav{display:flex;justify-content:center;align-items:center;gap:18px;padding:22px 12px 28px;font-size:14px}
+.nav a{color:#0F2A24;background:#7FD3BC;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px}
+.nav a.off{visibility:hidden}.nav span{color:#B9CEC8}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#E6F3EF;color:#0B7A64}
+.tag.r2{background:#F4DFC4;color:#8A4A08}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14211D;color:#EAF2EF;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+@media (max-width:480px){.phone{border-radius:0;box-shadow:none}.stage{padding:0}.top{padding:10px 14px}}
+
+a{color:#0B7A64}a:hover{color:#075B4A}
+</style></head><body>
+<div class="banner">Concept prototype with sample data · Not affiliated with any insurer · MBA case project by Aditya B N</div>
+<div class="top"><a href="index.html">← All screens</a><div class="t">9. Watch alert to care <span class="tag r2">Release 2 preview</span></div><span></span></div>
+<div class="stage"><div class="phonewrap"><div class="phone">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F7F6; font-family: Inter, system-ui, sans-serif; color: #14211D; display: flex; flex-direction: column; overflow: hidden">
+  <div style="padding: 24px 20px 0; display: flex; justify-content: space-between; align-items: center">
+    <a href="devices.html" style="font-size: 14px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; padding: 8px 0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back</a>
+    <span style="font-size: 11px; font-weight: 600; color: #4A5A55; border: 1px dashed #9AA8A3; border-radius: 999px; padding: 4px 10px">Release 2 preview</span>
+  </div>
+  <div style="margin: 8px 20px 0; background: #FEF3E2; border: 1px solid #F3D29E; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 12px; font-weight: 600; color: #9A4A08; text-transform: uppercase; letter-spacing: 0.06em">From your watch</div>
+    <div style="font-weight: 700; font-size: 20px; color: #6B3306; letter-spacing: -0.01em">Possible high blood pressure</div>
+    <div style="font-size: 13px; color: #6B3306; line-height: 1.5">A watch alert is a signal, not a diagnosis. Many alerts turn out fine, so let's confirm it with a few cuff readings first.</div>
+  </div>
+  <div style="padding: 20px 20px 8px; font-size: 13px; font-weight: 600; color: #4A5A55; text-transform: uppercase; letter-spacing: 0.06em">Your next steps</div>
+  <div style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E1E7E4; border-radius: 16px; padding: 18px 16px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; gap: 14px">
+      <div style="width: 28px; height: 28px; border-radius: 50%; background: #0B7A64; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">1</div>
+      <div style="display: flex; flex-direction: column; gap: 6px; flex: 1">
+        <div style="font-weight: 600; font-size: 15px">Check with a cuff for 7 days</div>
+        <div style="font-size: 13px; color: #4A5A55; line-height: 1.45">Morning and evening, 2 readings each time, with a validated upper-arm cuff. We remind you.</div>
+        <div style="display: flex; gap: 8px; margin-top: 4px">
+          <a href="#" style="flex: 1; text-align: center; text-decoration: none; background: #0B7A64; color: #FFFFFF; font-weight: 600; font-size: 13px; border-radius: 10px; padding: 11px 0">I have a cuff</a>
+          <a href="#" style="flex: 1; text-align: center; text-decoration: none; color: #14211D; font-weight: 500; font-size: 13px; border: 1px solid #C9D3CF; border-radius: 10px; padding: 11px 0">Use a pharmacy cuff</a>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 14px">
+      <div style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #9AA8A3; box-sizing: border-box; color: #4A5A55; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">2</div>
+      <div style="display: flex; flex-direction: column; gap: 4px; flex: 1">
+        <div style="font-weight: 600; font-size: 15px">A nurse reviews your readings</div>
+        <div style="font-size: 13px; color: #4A5A55; line-height: 1.45">Within 1 business day of your last reading, at no charge. Normal? We tell you and stop here.</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 14px">
+      <div style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #9AA8A3; box-sizing: border-box; color: #4A5A55; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">3</div>
+      <div style="display: flex; flex-direction: column; gap: 4px; flex: 1">
+        <div style="font-weight: 600; font-size: 15px">If it stays high, see a doctor</div>
+        <div style="font-size: 13px; color: #4A5A55; line-height: 1.45">We book an in-network visit and share your readings with the doctor, with your OK.</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin: 12px 20px 0; background: #FFFFFF; border: 1px solid #E1E7E4; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A32D2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>
+    <div style="font-size: 13px; color: #14211D; line-height: 1.5"><span style="font-weight: 600">Chest pain, severe headache or trouble speaking?</span> Call 911 now.</div>
+  </div>
+  <div style="margin: 14px 20px 0; font-size: 12px; color: #4A5A55; line-height: 1.5">This alert also updated <a href="home.html">My Health Plan</a> with a blood pressure check.</div>
+</div>
+</div></div></div>
+<div class="nav"><a class="" href="goal.html">← Previous</a><span>9 of 9</span><a class="off" href="index.html">Next →</a></div>
+<div id="toast">Not part of this prototype</div>
+<script>
+function fit(){var p=document.querySelector('.phone'),w=document.querySelector('.phonewrap');if(!p)return;
+var mob=innerWidth<=480;var s=mob?innerWidth/390:Math.min(1,(innerHeight-190)/844,(innerWidth-40)/390);s=Math.max(s,.5);
+p.style.transform='scale('+s+')';w.style.width=(390*s)+'px';w.style.height=(844*s)+'px';}
+addEventListener('resize',fit);fit();
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href')==='#'){e.preventDefault();var t=document.getElementById('toast');t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('on')},1600)}});
+</script></body></html>
