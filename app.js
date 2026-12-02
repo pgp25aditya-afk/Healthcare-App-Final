@@ -84,7 +84,7 @@ if(page==='book'){
   $$('[data-day]').forEach(function(d){d.onclick=function(){$$('[data-day]').forEach(function(x){x.classList.remove('on')});d.classList.add('on');day=d.getAttribute('data-day');upd()}});
   $$('[data-time]').forEach(function(d){d.onclick=function(){$$('[data-time]').forEach(function(x){x.classList.remove('on')});d.classList.add('on');time=d.getAttribute('data-time');upd()}});
   btn.onclick=function(e){e.preventDefault();var when=day+' Dec, '+time;S.lab={where:where,when:when};save();
-    sheet({title:'You’re booked ✓',text:when+' · '+where+' · $0. We’ll remind you to fast the night before.',opts:['See it in Get care','Back to my plan'],onPick:function(o){location.href=o==='See it in Get care'?'care.html':'home.html'}})};
+    sheet({title:'You’re booked ✓',text:when+' · '+where+' · $0. We’ll remind you to fast the night before. When the result is back, your plan shows what’s next.',opts:['See it in Get care','Back to my plan'],onPick:function(o){location.href=o==='See it in Get care'?'care.html':'home.html'}})};
   act('labs',function(){sheet({title:'Other labs near you',text:'Out-of-network labs cost more.',opts:['Oak St · 0.8 mi · $0','Pine Ave · 1.4 mi · $0','QuickDraw Lab · 0.5 mi · about $180, out of network'],onPick:function(o){
     var name=o.split(' · ')[0];
     if(/out of network/.test(o)){sheet({title:'This lab is out of network',html:costHTML('Out of network','no',0,180,'The same test is $0 at Oak St, 0.8 mi away.'),opts:['Keep Oak St ($0)','Use QuickDraw anyway'],onPick:function(p){if(/QuickDraw/.test(p)){where='QuickDraw Lab · out of network';setCost(0,180,'Out of network','no')}toast(/QuickDraw/.test(p)?'Lab changed. You’ll pay about $180':'Kept Oak St, $0')}});return}
