@@ -75,3 +75,4 @@ Object.assign(window.HC_ES,{
 });
 Object.assign(window.HC_ES,{"You can see:":"Puedes ver:","You can’t see:":"No puedes ver:","medicines, refills, bookings, her ID card":"medicinas, resurtidos, citas, su tarjeta","mood check-ins, therapy, claims, bills, test results":"consultas de ánimo, terapia, reclamaciones, facturas, resultados"});
 Object.assign(window.HC_ES,{"5 tracked":"5 en seguimiento"});
+Object.assign(window.HC_ES,{"In English and Spanish. Tap a question to hear how it answers.":"En inglés y español. Toca una pregunta para ver cómo responde."});

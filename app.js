@@ -59,7 +59,7 @@ act('voice',function(){
    'Refill my metformin':function(){return 'I can order 90 tablets at Main St pharmacy for $5, ready Thursday. Say “yes” to confirm.'},
    'What would a knee MRI cost me?':function(){return 'Between $150 and $350, depending on where. Oak Imaging is $150 and 1.2 miles away. It needs Dr. Lee to ask for approval first.'},
    'What was my last A1c?':function(){return 'Your A1c was 7.2% in September, down from 7.6% in March. Your goal with Dr. Lee is under 7.0.'}};
-  sheet({title:'Ask by voice',text:'Later release · English and Spanish. Tap a question to hear how it answers.',opts:Object.keys(A2),onPick:function(q){sheet({title:'“'+q+'”',text:A2[q](),html:'<div class="t2" style="margin-bottom:8px">Personal answers need Face ID. It never diagnoses: health worries go to a nurse. Anything it books, you confirm first.</div>'})}});
+  sheet({title:'Ask by voice',text:'In English and Spanish. Tap a question to hear how it answers.',opts:Object.keys(A2),onPick:function(q){sheet({title:'“'+q+'”',text:A2[q](),html:'<div class="t2" style="margin-bottom:8px">Personal answers need Face ID. It never diagnoses: health worries go to a nurse. Anything it books, you confirm first.</div>'})}});
 });
 var RES={
  a1c:{t:'Blood sugar (A1c)',u:'%',v:[['Mar',7.6],['Jun',7.4],['Sep',7.2]],lo:7.0,hi:7.7,goal:7.0,mean:'A1c shows your average blood sugar over about 3 months. Yours is coming down, and is a little above the goal you set with Dr. Lee.',help:['Keep taking metformin as prescribed','A 20-minute walk most days','Swap one sweet drink a day for water'],next:'Next test due February · $0'},
