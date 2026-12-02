@@ -8,7 +8,7 @@ var phone=document.querySelector('.phone');
 var page=(location.pathname.split('/').pop()||'index').replace('.html','')||'index';
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
-function toast(t){var el=$('#toast');if(!el)return;el.textContent=t;el.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(function(){el.classList.remove('on')},2000)}
+function toast(t){var el=$('#toast');if(!el)return;el.textContent=tr(t);el.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(function(){el.classList.remove('on')},2000)}
 window.hcReset=function(){try{localStorage.removeItem(K)}catch(e){}};
 function sheet(o){ // o:{title,text,opts,cta,onPick,html,multi}
   var bg=document.createElement('div');bg.className='hc-sheetbg';
@@ -24,13 +24,15 @@ function sheet(o){ // o:{title,text,opts,cta,onPick,html,multi}
   bg.onclick=function(e){if(e.target===bg)close()};
   function close(){bg.remove()}
   $$('[data-toggle]',sh).forEach(function(t){t.onclick=function(){t.classList.toggle('on')}});
-  phone.appendChild(bg);return sh;
+  phone.appendChild(bg);translate(sh);return sh;
 }
-function ok(t){var d=document.createElement('div');d.className='hc-ok';d.innerHTML='<span>✓</span><span></span>';d.lastChild.textContent=t;return d}
+function ok(t){var d=document.createElement('div');d.className='hc-ok';d.innerHTML='<span>✓</span><span></span>';d.lastChild.textContent=t;setTimeout(function(){translate(d)},0);return d}
 function costHTML(status,cls,plan,you,warn,extra){var t=plan+you,pw=t?Math.round(100*plan/t):100;
   return '<div class="cost" style="margin:0 0 10px"><div class="row" style="justify-content:space-between"><span class="t1" style="font-size:14px">What you’ll pay</span><span class="st '+cls+'">'+status+'</span></div>'+
   (t?'<div class="split"><i class="p" style="width:'+pw+'%"></i><i class="y" style="width:'+(100-pw)+'%"></i></div><div class="lg"><span>Plan pays <b>$'+plan.toLocaleString()+'</b></span><span>You pay <b style="color:'+(you?'#8A4A08':'#075B4A')+'">$'+you.toLocaleString()+'</b></span></div>':'')+
   (warn?'<div class="warn"><span>⚠</span><span>'+warn+'</span></div>':'')+(extra||'')+'</div>'}
+function tr(s){return (S.lang==='es'&&window.HC_ES&&HC_ES[s])||s}
+function translate(root){if(S.lang!=='es'||!window.HC_ES)return;var w=document.createTreeWalker(root||phone,NodeFilter.SHOW_TEXT);var n,list=[];while(n=w.nextNode())list.push(n);list.forEach(function(n){var t=n.nodeValue.trim();if(!t)return;if(HC_ES[t]){n.nodeValue=n.nodeValue.replace(t,HC_ES[t]);return}(window.HC_ES_RX||[]).forEach(function(r){if(r[0].test(t))n.nodeValue=n.nodeValue.replace(t,t.replace(r[0],r[1]))})})}
 var A={};
 function act(name,fn){A[name]=fn}
 document.addEventListener('click',function(e){
@@ -41,7 +43,9 @@ document.addEventListener('click',function(e){
 $$('[data-toggle]').forEach(function(t){t.addEventListener('click',function(){t.classList.toggle('on');toast(t.classList.contains('on')?'Sharing on':'Sharing off')})});
 
 /* shared */
-act('person',function(){sheet({title:'Switch person',text:'You manage care for these people.',opts:['Maria (you)','Someone you care for'],onPick:function(o){toast(o==='Maria (you)'?'Showing Maria':'Not part of this demo')}})});
+act('person',function(){sheet({title:'Switch person',text:'Caregivers see only what the member shares.',opts:['Maria (you)','View as Maria’s caregiver'],onPick:function(o){if(/caregiver/.test(o)){S.cg=1;save();location.href='home.html'}else{S.cg=0;save();location.reload()}}})});
+act('cgoff',function(){S.cg=0;save();location.reload()});
+act('lang',function(){S.lang=S.lang==='es'?'en':'es';save();location.reload()});
 act('nurse',function(){sheet({title:'Nurse line',text:'Free, 24/7. A nurse helps you decide where to go.',cta:'Call now',onPick:function(){toast('Calling the nurse line (demo)')}})});
 act('nurse2',A.nurse);
 
@@ -68,18 +72,23 @@ if(page==='meds'){
 if(page==='care'){
   var up=$('[data-upcoming]');
   function addUp(t,s){var li=document.createElement('div');li.className='li';li.innerHTML='<div class="ic">✓</div><div class="grow"><div class="t1"></div><div class="t2"></div></div>';li.querySelector('.t1').textContent=t;li.querySelector('.t2').textContent=s;up.insertBefore(li,up.firstChild)}
-  if(S.flu){$('[data-flutime]').textContent='Flu shot · '+S.flu}
-  if(S.lab)addUp('Blood test · '+S.lab.when,S.lab.where+' · $0 · fast first');
+  function clearEmpty(){var e=$('[data-empty]');if(e)e.remove()}
+  var _add=addUp;addUp=function(a,b){clearEmpty();_add(a,b)};
+  if(S.kit)addUp('Home kit · arrives Thursday','Colon screening · $0 · tracked');
+  if(S.flu)addUp('Flu shot · '+S.flu,'Main St pharmacy · $0');
+  if(S.lab)addUp('Blood test · '+S.lab.when,S.lab.where+' · fast first');
   if(S.doc)addUp('Dr. Lee · '+S.doc,'Wellness visit · $0');
+  act('shots',function(){sheet({title:'Flu shot at Main St pharmacy',text:'$0. A dose is held for you.',opts:['Thu 5 Dec, 4:30 pm','Sat 7 Dec, 10:30 am','Mon 9 Dec, 9:00 am'],cta:'Book this time',onPick:function(o){S.flu=o;save();addUp('Flu shot · '+o,'Main St pharmacy · $0');toast('Booked')}})});
+  act('kits',function(){sheet({title:'Send a free home kit?',text:'Colon cancer screening kit, to 12 Elm St. Takes 10 minutes.',cta:'Send the kit',onPick:function(){S.kit=1;save();addUp('Home kit · arrives Thursday','Colon screening · $0 · tracked');toast('Kit ordered')}})});
   act('doc',function(){sheet({title:'Book with Dr. Lee',text:'Wellness visit · $0',opts:['Mon 9 Dec, 9:00 am','Mon 9 Dec, 11:30 am','Wed 11 Dec, 2:00 pm'],cta:'Book this time',onPick:function(o){S.doc=o;save();addUp('Dr. Lee · '+o,'Wellness visit · $0');toast('Booked with Dr. Lee')}})});
   act('video',function(){sheet({title:'Start a video visit',text:'$0. About 8 minutes to see a clinician.',cta:'Join the queue',onPick:function(){toast('You’re in the queue (demo)')}})});
   act('search',function(){sheet({title:'What do you need?',opts:['Blood test','Flu shot','See my doctor','Someone to talk to'],onPick:function(o){location.href={'Blood test':'book.html','Flu shot':'home.html','See my doctor':'care.html','Someone to talk to':'mind.html'}[o]}})});
-  act('triage',function(){sheet({title:'Is it an emergency?',text:'Chest pain, trouble breathing, or a sudden severe headache?',opts:['Yes','No'],onPick:function(o){if(o==='Yes')sheet({title:'Call 911 now',text:'Don’t wait for an appointment.'});else sheet({title:'How long has it bothered you?',opts:['Today','A few days','Longer'],onPick:function(){sheet({title:'A video visit fits best',text:'$0, about 8 minutes. A nurse can also call you.',cta:'Start a video visit',onPick:function(){toast('You’re in the queue (demo)')}})}})}})});
+  act('triage',function(){sheet({title:'Is it an emergency?',text:'Chest pain, trouble breathing, or a sudden severe headache?',opts:['Yes','No'],onPick:function(o){if(o==='Yes')sheet({title:'Call 911 now',text:'Don’t wait for an appointment.',cta:'Call 911',onPick:function(){toast('Calling 911 (demo, no call is made)')}});else sheet({title:'How long has it bothered you?',opts:['Today','A few days','Longer'],onPick:function(){sheet({title:'A video visit fits best',text:'$0, about 8 minutes. A nurse can also call you.',cta:'Start a video visit',onPick:function(){toast('You’re in the queue (demo)')}})}})}})});
 }
 /* BOOK */
 if(page==='book'){
   var where='Lab near you · Oak St',day='Thu 5',time='8:00',btn=$('#bookbtn');
-  function upd(){btn.textContent='Book '+day+' Dec, '+time}
+  function upd(){btn.textContent='Book '+day+' Dec, '+time;translate(btn.parentNode)}
   $$('.opt').forEach(function(o){o.onclick=function(){$$('.opt').forEach(function(x){x.classList.remove('on')});o.classList.add('on');where=o.getAttribute('data-where');if(/Dr. Lee/.test(where))sheet({title:"Dr. Lee's office books by phone",text:'We can call them for you and text you the time.',cta:'Call them for me',onPick:function(){toast('We’ll call and text you (demo)')}})}});
   $$('[data-day]').forEach(function(d){d.onclick=function(){$$('[data-day]').forEach(function(x){x.classList.remove('on')});d.classList.add('on');day=d.getAttribute('data-day');upd()}});
   $$('[data-time]').forEach(function(d){d.onclick=function(){$$('[data-time]').forEach(function(x){x.classList.remove('on')});d.classList.add('on');time=d.getAttribute('data-time');upd()}});
@@ -119,7 +128,10 @@ if(page==='devices'){
 /* MIND */
 if(page==='mind'){
   var q=['Feeling down or hopeless?','Little interest in things you enjoy?','Trouble sleeping?','Feeling nervous or on edge?'];
-  act('checkin',function(){var i=0;(function ask(){sheet({title:'Question '+(i+1)+' of 4',text:'Over the last 2 weeks: '+q[i],opts:['Not at all','Several days','More than half the days','Nearly every day'],onPick:function(){i++;if(i<4)ask();else sheet({title:'Thanks for checking in',text:'Talking to someone could help. Ana Ruiz has a video slot Thursday, in English or Spanish. This stays private.',opts:['Book with Ana','Ask my pharmacist about my medicines','Not now'],onPick:function(o){toast(o==='Not now'?'Saved privately. Come back any time':o==='Book with Ana'?'Request sent to Ana (demo)':'A pharmacist will call you (demo)')}})}})})()});
+  act('checkin',function(){var i=0,score=0,top=false;var O=['Not at all','Several days','More than half the days','Nearly every day'];(function ask(){sheet({title:'Question '+(i+1)+' of 4',text:'Over the last 2 weeks: '+q[i],opts:O,onPick:function(o){var v=O.indexOf(o);score+=v;if(i<2&&v===3)top=true;i++;if(i<4)ask();else done()}})})();
+    function done(){if(score>=8||top){sheet({title:'Please talk to someone today',text:'Your answers suggest things are hard right now. You don’t have to wait.',html:'<a href="#" class="hc-btn" style="display:block;text-align:center;text-decoration:none;background:#B3364C;margin-bottom:8px" onclick="event.preventDefault()">Call or text 988 now</a>',opts:['A nurse calls me within the hour','Book Ana Ruiz for tomorrow'],onPick:function(o){toast(/nurse/.test(o)?'A nurse will call you within the hour (demo)':'Request sent to Ana (demo)')}});return}
+      sheet({title:'Thanks for checking in',text:'Talking to someone could help. Ana Ruiz has a video slot Thursday, in English or Spanish. This stays private.',opts:['Book with Ana','Ask my pharmacist about my medicines','Not now'],onPick:function(o){toast(o==='Not now'?'Saved privately. Come back any time':o==='Book with Ana'?'Request sent to Ana (demo)':'A pharmacist will call you (demo)')}})}
+  });
   act('ther',function(){sheet({title:'Book a first session',text:'$25 copay. Video or in person.',opts:['Ana Ruiz · Thu 6 pm','James Kim · Mon 9 am'],cta:'Request',onPick:function(o){toast('Request sent: '+o.split(' · ')[0])}})});
   act('sleep',function(){sheet({title:'Sleep and stress sessions',text:'Short guided audio, included in your plan. Opens our partner’s app with your sign-in.',cta:'Open',onPick:function(){toast('Opening partner app (demo)')}})});
 }
@@ -141,7 +153,16 @@ if(page==='coverage'){
 }
 /* ALERT */
 if(page==='alert'){
-  act('havecuff',function(){toast('Reminders set for 7 days, morning and evening')});
-  act('pharmcuff',function(){toast('Nearest pharmacy cuff: Main St, 0.4 mi')});
+  act('havecuff',function(){sheet({title:'Great, use your cuff',text:'Twice a day for 7 days. We remind you, and readings go to a nurse.',opts:['Remind me at 8 am and 8 pm','Choose other times'],onPick:function(){toast('Reminders set for 7 days')}})});
+  act('pharmcuff',function(){sheet({title:'Use a pharmacy cuff',text:'Free at Main St pharmacy, 0.4 mi. Readings are added to your plan when you scan your card.',cta:'Get directions',onPick:function(){toast('Directions opened (demo)')}})});
 }
+
+/* caregiver view */
+if(S.cg){
+  if(page==='home'){var b=$('[data-cgbar]');if(b)b.style.display='block';var t=$$('.hero .sub')[0];if(t)t.firstChild.nodeValue='Caring for Maria ';$$('a[href="mind.html"]').forEach(function(a){a.style.opacity=.35;a.removeAttribute('href');a.setAttribute('data-act','cgmind')})}
+  if(page==='mind'){var bd=$('.body');if(bd)bd.innerHTML='<div class="card" style="margin-top:16px;text-align:center;padding:28px 18px"><div style="font-size:30px">🔒</div><div class="t1" style="margin-top:6px">This part is private to Maria</div><div class="t2">Caregivers never see check-ins, therapists or crisis support.</div><a href="#" class="btn" data-act="cgoff" style="margin-top:14px">Switch back to Maria</a></div>'}
+}
+act('cgmind',function(){toast('Private to Maria. Caregivers can’t see this.')});
+translate(phone);
+var lb=$('[data-langbtn]');if(lb)lb.textContent=S.lang==='es'?'English':'Español';
 })();
