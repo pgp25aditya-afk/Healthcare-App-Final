@@ -43,7 +43,7 @@ document.addEventListener('click',function(e){
 $$('[data-toggle]').forEach(function(t){t.addEventListener('click',function(){t.classList.toggle('on');toast(t.classList.contains('on')?'Sharing on':'Sharing off')})});
 
 /* shared */
-act('person',function(){sheet({title:'Switch person',text:'Caregivers see only what the member shares.',opts:['Maria (you)','See the caregiver view (demo)'],onPick:function(o){if(/caregiver/.test(o)){sheet({title:'Maria invited you as her caregiver',text:'Denise, Maria chose what you can see. She can change or end this any time.',html:'<div class="t2" style="line-height:1.8;margin-bottom:8px"><b style="color:#0B7A64">You can see:</b> medicines, refills, bookings, her ID card<br><b style="color:#8E2438">You can’t see:</b> mood check-ins, therapy, claims and bills</div><div class="t2">You sign in with your own login, never hers.</div>',cta:'Accept and continue',onPick:function(){S.cg=1;save();location.href='home.html'}})}else{S.cg=0;save();location.reload()}}})});
+act('person',function(){sheet({title:'Switch person',text:'Caregivers see only what the member shares.',opts:['Maria (you)','See the caregiver view (demo)'],onPick:function(o){if(/caregiver/.test(o)){sheet({title:'Maria invited you as her caregiver',text:'Denise, Maria chose what you can see. She can change or end this any time.',html:'<div class="t2" style="line-height:1.8;margin-bottom:8px"><b style="color:#0B7A64">You can see:</b> medicines, refills, bookings, her ID card<br><b style="color:#8E2438">You can’t see:</b> mood check-ins, therapy, claims, bills, test results</div><div class="t2">You sign in with your own login, never hers.</div>',cta:'Accept and continue',onPick:function(){S.cg=1;save();location.href='home.html'}})}else{S.cg=0;save();location.reload()}}})});
 act('cgoff',function(){S.cg=0;save();location.reload()});
 act('lang',function(){S.lang=S.lang==='es'?'en':'es';save();location.reload()});
 act('nurse',function(){sheet({title:'Nurse line',text:'Free, 24/7. A nurse helps you decide where to go.',cta:'Call now',onPick:function(){toast('Calling the nurse line (demo)')}})});
@@ -51,6 +51,29 @@ act('nurse2',A.nurse);
 act('talk',function(){sheet({title:'Talk to a person',text:'Free. Mon–Sun, 8 am to 8 pm. In English, Spanish and 200+ languages with an interpreter.',opts:['Call us: 1-800-555-0100','TTY: 711','Text us','Call me back'],onPick:function(o){toast(/back/.test(o)?'We’ll call you within 1 working day (demo)':/Text/.test(o)?'Opening a text chat (demo)':'Calling (demo)')},html:'<a href="#" class="hc-btn ghost" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" data-act="big">'+(S.big?'Normal text size':'Larger text')+'</a>'})});
 act('big',function(){S.big=S.big?0:1;save();location.reload()});
 if(S.big)phone.classList.add('big');
+
+/* shared: records, voice */
+act('dl',function(){toast('Your records are being prepared (demo)')});
+act('voice',function(){
+  var A2={'When is my flu shot?':function(){return S.flu?'Your flu shot is booked for '+S.flu+' at Main St pharmacy. It’s $0.':'Your flu shot isn’t booked yet. It’s $0 at Main St pharmacy, and it’s in stock. Want me to find a time?'},
+   'Refill my metformin':function(){return 'I can order 90 tablets at Main St pharmacy for $5, ready Thursday. Say “yes” to confirm.'},
+   'What would a knee MRI cost me?':function(){return 'Between $150 and $350, depending on where. Oak Imaging is $150 and 1.2 miles away. It needs Dr. Lee to ask for approval first.'},
+   'What was my last A1c?':function(){return 'Your A1c was 7.2% in September, down from 7.6% in March. Your goal with Dr. Lee is under 7.0.'}};
+  sheet({title:'Ask by voice',text:'Later release · English and Spanish. Tap a question to hear how it answers.',opts:Object.keys(A2),onPick:function(q){sheet({title:'“'+q+'”',text:A2[q](),html:'<div class="t2" style="margin-bottom:8px">Personal answers need Face ID. It never diagnoses: health worries go to a nurse. Anything it books, you confirm first.</div>'})}});
+});
+var RES={
+ a1c:{t:'Blood sugar (A1c)',u:'%',v:[['Mar',7.6],['Jun',7.4],['Sep',7.2]],lo:7.0,hi:7.7,goal:7.0,mean:'A1c shows your average blood sugar over about 3 months. Yours is coming down, and is a little above the goal you set with Dr. Lee.',help:['Keep taking metformin as prescribed','A 20-minute walk most days','Swap one sweet drink a day for water'],next:'Next test due February · $0'},
+ bili:{t:'Bilirubin (liver)',u:'mg/dL',v:[['Jun',1.6],['Aug',1.4],['Oct',1.1]],lo:1.0,hi:1.7,goal:1.2,mean:'Bilirubin is made when old red blood cells break down; the liver clears it. Yours was a little high in June and is now back in the lab’s range (up to 1.2).',help:['Follow Dr. Lee’s plan for repeat tests','Avoid alcohol until Dr. Lee says otherwise','Tell him about yellow skin or eyes, or dark urine'],next:'Dr. Lee will tell you if another test is needed'},
+ ldl:{t:'LDL cholesterol',u:'mg/dL',v:[['Mar',142],['Jul',118],['Dec',96]],lo:90,hi:150,goal:100,mean:'LDL is the cholesterol that can build up in arteries. Yours has come down since starting the statin and is now in range.',help:['Keep taking the statin every day','Refills on time: My Meds reminds you','Less fried and processed food'],next:'Next test due in 12 months'},
+ egfr:{t:'Kidney function (eGFR)',u:'',v:[['2024',68],['2025',67],['2026',66]],lo:60,hi:72,goal:60,mean:'eGFR shows how well your kidneys filter. Yours is steady. It is checked each year because metformin is cleared by the kidneys.',help:['Drink water through the day','Ask before taking pain relievers like ibuprofen','Keep blood pressure near goal'],next:'Next test due September'},
+ bp:{t:'Blood pressure',u:'home average',v:[['Oct',138],['Nov',136],['Dec',132]],lo:128,hi:140,goal:130,mean:'Top number, weekly average from your cuff. It is coming down toward your goal of under 130/80.',help:['Take lisinopril every day','Less salt; check labels','Measure at the same time each day'],next:'Readings go to Dr. Lee only with your OK'}};
+act('res',function(a){var r=RES[a.getAttribute('data-k')];var W=300,H=110,lo=r.lo,hi=r.hi,n=r.v.length;
+  var P=r.v.map(function(p,i){return [24+i*(W-48)/(n-1),H-18-(p[1]-lo)/(hi-lo)*(H-40)]});
+  var gy=H-18-(r.goal-lo)/(hi-lo)*(H-40);
+  var svg='<svg width="100%" viewBox="0 0 '+W+' '+H+'" style="display:block;margin:4px 0 8px"><line x1="10" x2="'+(W-10)+'" y1="'+gy.toFixed(0)+'" y2="'+gy.toFixed(0)+'" stroke="#0B7A64" stroke-dasharray="4 4"/><polyline points="'+P.map(function(p){return p[0].toFixed(0)+','+p[1].toFixed(0)}).join(' ')+'" fill="none" stroke="#0F2A24" stroke-width="3"/>'+P.map(function(p,i){return '<circle cx="'+p[0].toFixed(0)+'" cy="'+p[1].toFixed(0)+'" r="5" fill="#0F2A24"/><text x="'+p[0].toFixed(0)+'" y="'+(p[1]-10).toFixed(0)+'" text-anchor="middle" font-size="12" font-weight="700" font-family="Inter">'+r.v[i][1]+'</text><text x="'+p[0].toFixed(0)+'" y="'+(H-2)+'" text-anchor="middle" font-size="11" fill="#4A5A55" font-family="Inter">'+r.v[i][0]+'</text>'}).join('')+'</svg>';
+  sheet({title:r.t,html:svg+'<div class="t1" style="font-size:14px">What it means</div><p style="margin:2px 0 8px">'+r.mean+'</p><div class="t1" style="font-size:14px">What can help</div><div class="t2" style="line-height:1.7;margin-bottom:6px">'+r.help.map(function(x){return '• '+x}).join('<br>')+'</div><div class="t2" style="margin-bottom:8px">'+r.next+'. General advice checked by our clinical team; not a diagnosis.</div>',opts:['Ask Dr. Lee a question','Talk to a nurse'],onPick:function(o){toast(/Lee/.test(o)?'Message sent to Dr. Lee’s office (demo)':'A nurse will call you (demo)')}})});
+act('rails',function(){sheet({title:'How your records reach us',text:'Your consent first. Then public rails do the work:',html:'<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px">'+
+   [['#0B7A64','Identity','Login.gov · ID.me · CLEAR'],['#2F64B0','Records','National exchange (TEFCA) and CMS-aligned networks'],['#5B47B5','Your copy','Take your data to any app you choose'],['#B0600E','Prescriptions','E-prescribing network: sent, approved, filled']].map(function(r){return '<div style="border-left:6px solid '+r[0]+';background:#F4F6F5;border-radius:10px;padding:8px 12px"><div style="font-weight:700;font-size:14px;color:'+r[0]+'">'+r[1]+'</div><div class="t2" style="margin:0">'+r[2]+'</div></div>'}).join('')+'</div><div class="t2" style="margin-bottom:8px">Protected by HIPAA. Every partner signs a business associate agreement.</div>',cta:'Download my records',onPick:function(){toast('Your records are being prepared (demo)')}})});
 
 /* HOME */
 if(page==='home'){
@@ -144,15 +167,13 @@ if(page==='mind'){
 }
 /* COVERAGE */
 if(page==='coverage'){
-  act('kyc',function(){sheet({title:'Your identity',text:'Checked once, so nobody else can open your health plan.',html:'<div class="t2" style="line-height:1.8">✓ Verified with ID.me, a government-grade check (NIST 800-63-4)<br>✓ Signs in with Face ID or a passkey<br>✓ Asked again only for risky changes, like a new phone number<br>✓ A family caregiver gets their own login, never yours</div>'})});
-  act('rails',function(){sheet({title:'How your records reach us',text:'Your consent first. Then public rails do the work:',html:'<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px">'+
-   [['#0B7A64','Identity','Login.gov · ID.me · CLEAR'],['#2F64B0','Records','National exchange (TEFCA) and CMS-aligned networks'],['#5B47B5','Your copy','Take your data to any app you choose'],['#B0600E','Prescriptions','E-prescribing network: sent, approved, filled']].map(function(r){return '<div style="border-left:6px solid '+r[0]+';background:#F4F6F5;border-radius:10px;padding:8px 12px"><div style="font-weight:700;font-size:14px;color:'+r[0]+'">'+r[1]+'</div><div class="t2" style="margin:0">'+r[2]+'</div></div>'}).join('')+'</div>',cta:'Download my records',onPick:function(){toast('Your records are being prepared (demo)')}})});
+  act('kyc',function(){sheet({title:'Your identity',text:'Checked once, so nobody else can open your health plan.',html:'<div class="t2" style="line-height:1.8">✓ Verified with ID.me, a government-grade check (NIST 800-63-4)<br>✓ Signs in with Face ID or a passkey<br>✓ Asked again only for risky changes, like a new phone number<br>✓ A family caregiver gets their own login, never yours<br>✓ Protected by HIPAA; every partner signs a business associate agreement</div>'})});
   act('wallet',function(){toast('Added to your phone wallet (demo)')});
   act('share',function(){toast('Secure link to your card created (demo)')});
   act('covered',function(){sheet({title:'Is it covered?',text:'Pick one to see what you’d pay.',opts:['Colonoscopy (screening)','Knee MRI','Therapy visit','Teeth whitening'],onPick:function(o){
     var C={'Colonoscopy (screening)':['Covered · $0','ok',1200,0,'If a growth is removed, it’s billed as a procedure: you may pay about $150.','',''],
-      'Knee MRI':['Needs approval first','ap',450,150,'Dr. Lee asks the plan first (usually 2–3 days). Without approval you could pay the full $600.','Here, at an in-network imaging centre, you pay $150. At a hospital you’d pay about $350.','Ask Dr. Lee to request it'],
-      'Therapy visit':['Covered · you pay $25','pay',95,25,'','Private: hidden from caregivers.',''],
+      'Knee MRI':['Needs approval first','ap',450,150,'Dr. Lee asks the plan first (usually 2–3 days). Without approval you could pay the full $600.','<b>Your cost at our partners: $150 – $350</b><br>Oak Imaging · 1.2 mi · $150<br>Valley Imaging · 3.0 mi · $175<br>City Hospital · 2.4 mi · $350','Ask Dr. Lee to request it'],
+      'Therapy visit':['Covered · you pay $25','pay',95,25,'','Your cost at our partners: $25 – $40. Private: hidden from caregivers.',''],
       'Teeth whitening':['Not covered','no',0,0,'Cosmetic, so your plan doesn’t pay. Typical cash price: about $400.','','']}[o];
     var extra=C[5]?'<div class="yr">'+C[5]+'</div>':'';
     sheet({title:o,html:costHTML(C[0],C[1],C[2],C[3],C[4],extra)+'<div class="yr" style="margin-bottom:6px">You’ve paid $640 this year. The most you’ll pay is $3,900.</div>',cta:C[6]||null,onPick:function(){toast('Request sent to Dr. Lee. We’ll text you when it’s approved')}})}})});
@@ -167,11 +188,12 @@ if(page==='alert'){
 /* caregiver view */
 if(S.cg){
   $$('[data-cgbar]').forEach(function(b){b.remove()});
-  var bar=document.createElement('div');bar.className='cgbar2';bar.innerHTML='Caregiver view · Maria shares medicines and bookings. Mood, therapy and claims stay private. <a href="#" data-act="cgoff">End demo</a>';
+  var bar=document.createElement('div');bar.className='cgbar2';bar.innerHTML='Caregiver view · Maria shares medicines and bookings. Mood, therapy, claims and test results stay private. <a href="#" data-act="cgoff">End demo</a>';
   var hdr=$('.hero')||$('.hdr');if(hdr)hdr.parentNode.insertBefore(bar,hdr.nextSibling);
   if(page==='home'){var t=$$('.hero .sub')[0];if(t)t.firstChild.nodeValue='Caring for Maria ';var h1=$('.hero h1');if(h1)h1.textContent='Maria’s health plan'}
   $$('a[href="mind.html"]').forEach(function(a){if(a.closest('.tile')||a.hasAttribute('data-mindlink')||a.classList.contains('tile')){a.style.display='none'}else{a.style.opacity=.35;a.removeAttribute('href');a.setAttribute('data-act','cgmind')}});
   var cl=$('[data-claims]');if(cl){cl.innerHTML='<div class="li"><div class="grow t2" style="margin:0">🔒 Claims and bills are private to Maria.</div></div>'}
+  if(page==='results'){var rb=$('.body');if(rb)rb.innerHTML='<div class="card" style="margin-top:16px;text-align:center;padding:28px 18px"><div style="font-size:30px">🔒</div><div class="t1" style="margin-top:6px">Maria hasn’t shared her results</div><div class="t2">She can share them from Connected health.</div></div>'}
   if(page==='mind'){var bd=$('.body');if(bd)bd.innerHTML='<div class="card" style="margin-top:16px;text-align:center;padding:28px 18px"><div style="font-size:30px">🔒</div><div class="t1" style="margin-top:6px">Only Maria can open this</div><div class="t2">Caregivers never see check-ins, therapists or crisis support.</div></div>'}
 }
 act('cgmind',function(){toast('Private to Maria. Caregivers can’t see this.')});
