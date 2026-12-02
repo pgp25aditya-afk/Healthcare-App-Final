@@ -41,7 +41,7 @@ document.addEventListener('click',function(e){
 $$('[data-toggle]').forEach(function(t){t.addEventListener('click',function(){t.classList.toggle('on');toast(t.classList.contains('on')?'Sharing on':'Sharing off')})});
 
 /* shared */
-act('person',function(){sheet({title:'Switch person',text:'You manage care for these people.',opts:['Maria (you)','Jose (husband)'],onPick:function(o){toast(o==='Maria (you)'?'Showing Maria':'Jose’s plan is not part of this demo')}})});
+act('person',function(){sheet({title:'Switch person',text:'You manage care for these people.',opts:['Maria (you)','Someone you care for'],onPick:function(o){toast(o==='Maria (you)'?'Showing Maria':'Not part of this demo')}})});
 act('nurse',function(){sheet({title:'Nurse line',text:'Free, 24/7. A nurse helps you decide where to go.',cta:'Call now',onPick:function(){toast('Calling the nurse line (demo)')}})});
 act('nurse2',A.nurse);
 
@@ -125,7 +125,7 @@ if(page==='mind'){
 }
 /* COVERAGE */
 if(page==='coverage'){
-  act('kyc',function(){sheet({title:'Your identity',text:'Checked once, so nobody else can open your health plan.',html:'<div class="t2" style="line-height:1.8">✓ Verified with ID.me, a government-grade check (NIST 800-63-4)<br>✓ Signs in with Face ID or a passkey<br>✓ Asked again only for risky changes, like a new phone number<br>✓ Your daughter gets her own login, never yours</div>'})});
+  act('kyc',function(){sheet({title:'Your identity',text:'Checked once, so nobody else can open your health plan.',html:'<div class="t2" style="line-height:1.8">✓ Verified with ID.me, a government-grade check (NIST 800-63-4)<br>✓ Signs in with Face ID or a passkey<br>✓ Asked again only for risky changes, like a new phone number<br>✓ A family caregiver gets their own login, never yours</div>'})});
   act('rails',function(){sheet({title:'How your records reach us',text:'Your consent first. Then public rails do the work:',html:'<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px">'+
    [['#0B7A64','Identity','Login.gov · ID.me · CLEAR'],['#2F64B0','Records','National exchange (TEFCA) and CMS-aligned networks'],['#5B47B5','Your copy','Take your data to any app you choose'],['#B0600E','Prescriptions','E-prescribing network: sent, seen, approved']].map(function(r){return '<div style="border-left:6px solid '+r[0]+';background:#F4F6F5;border-radius:10px;padding:8px 12px"><div style="font-weight:700;font-size:14px;color:'+r[0]+'">'+r[1]+'</div><div class="t2" style="margin:0">'+r[2]+'</div></div>'}).join('')+'</div>',cta:'Download my records',onPick:function(){toast('Your records are being prepared (demo)')}})});
   act('wallet',function(){toast('Added to your phone wallet (demo)')});
